@@ -1,0 +1,38 @@
+name: Descomprimir ZIP
+
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  descomprimir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descomprimir y borrar los ZIP
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "Descomprimiendo $z"
+            unzip -o "$z" -x ".github/*" "__MACOSX/*"
+            rm "$z"
+          done
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada que guardar"
+          else
+            git commit -m "Descomprimir ZIP automáticamente"
+            git push
+          fi
+          
