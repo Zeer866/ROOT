@@ -1,0 +1,59 @@
+usar "lib/barra.root"
+
+hacer productos = ["Mouse", "Teclado", "Audífonos"]
+hacer precios = [199, 450, 320]
+
+estilo cuerpo
+  fondo #101820
+  color blanco
+  fuente system-ui
+
+pagina "Inicio"
+  barra "Mi Tienda Root"
+  seccion
+    espacio 20
+    titulo "Bienvenido"
+    texto "Escribe tu nombre:"
+    entrada "Tu nombre"
+      id "nom"
+      al_escribir
+        copiar "nom" "saludo"
+    texto ""
+      id "saludo"
+      tamano 22
+      color rosa
+    boton "Mostrar / ocultar secreto"
+      al_tocar
+        alternar "secreto"
+    texto "🎉 ¡Sorpresa!"
+      id "secreto"
+      oculto
+    tarjeta
+      sombra
+      al_pasar
+        fondo #2a2a40
+      en_celular
+        tamano 14
+      texto "Pasa el dedo o el mouse por aquí"
+
+pagina "Tienda"
+  barra "Mi Tienda Root"
+  seccion
+    espacio 20
+    subtitulo "Productos"
+    lista
+      para cada p en productos
+        item p
+    tabla
+      renglon
+        encabezado "Producto"
+        encabezado "Precio"
+      renglon
+        celda productos
+        celda "$" + 199
+      renglon
+        celda "Total de 3 repeticiones"
+        celda 3 * 100
+    boton "Ir al inicio"
+      al_tocar
+        ir "index.html"

@@ -1,64 +1,88 @@
-# Root 🌱
+# Root 🌱 v0.2
 
-Lenguaje para crear páginas web de forma fácil, pensado para usarse desde el celular (Android).
-El compilador está escrito en Python (no en JavaScript): lee tu código `.root` y genera la página.
+Lenguaje para crear **sitios web completos** solo con código, fácil de aprender y pensado para escribir desde el celular (Android).
+El compilador está escrito en Python (no en JavaScript): lee tus `.root` y genera el sitio.
 
 ## Usar en Android (Termux)
 
 ```
 pkg install python git
-python root.py nuevo pagina
-python root.py run pagina.root
+python root.py nuevo sitio
+python root.py run sitio.root
 ```
 
 ## Comandos
 
-- `python root.py run archivo.root` – compila y abre la página en `http://localhost:8000`
-- `python root.py build archivo.root` – genera `archivo.html`
-- `python root.py check archivo.root` – revisa errores
-- `python root.py nuevo nombre` – crea un archivo de ejemplo
+- `python root.py run sitio.root` – compila y abre en `http://localhost:8000`
+- `python root.py build sitio.root [-o carpeta]` – genera la carpeta `sitio_web/` con todas las páginas
+- `python root.py check sitio.root` – revisa errores
+- `python root.py nuevo nombre` – crea un sitio de ejemplo
 
-## El lenguaje
+## Estructura de un archivo .root
 
-Todo va dentro de una `pagina`. Se indenta con 2 espacios. Los comentarios empiezan con `//`.
+Se indenta con 2 espacios. Comentarios con `//`. En el nivel principal solo van:
+`pagina`, `componente`, `estilo`, `hacer` y `usar`.
 
 ```
-pagina "Mi sitio"
-  fondo #1a1a2e
-  color blanco
-  centrar
+usar "lib/barra.root"            // importa otro archivo
 
-  hacer nombre = "Zeer"
-  titulo "Hola " + nombre
+estilo boton                     // estilo para TODOS los botones
+  degradado morado rosa
 
-  repetir 3 veces como i
-    texto "Número " + i
+componente tarjeta_nombre texto_a   // pieza reutilizable
+  tarjeta
+    texto texto_a
+    contenido                    // aquí va lo que pongas dentro al usarla
 
-  si nombre == "Zeer"
-    texto "Bienvenido"
-  sino
-    texto "¿Quién eres?"
-
-  boton "Tócame"
-    al_tocar
-      mostrar "¡Hola!"
+pagina "Inicio"                  // primera página = index.html
+  ...
+pagina "Contacto" en "contacto"  // genera contacto.html
+  ...
 ```
 
-**Elementos:** `titulo` `subtitulo` `texto` `boton` `enlace "texto" "url"` `imagen "foto.png"` `entrada "pista"` `caja` `linea`
+## Opciones de la página
+`icono "🌱"` · `descripcion "..."` · `idioma "es"` · `fuente_google "Poppins"`
 
-**Estilos:** `fondo` `color` `tamano` `ancho` `alto` `redondo` `espacio` `margen` `borde` `fuente` y las marcas `negrita` `cursiva` `subrayado` `centrar`.
-Colores con nombre: rojo, azul, verde, amarillo, naranja, morado, rosa, negro, blanco, gris, celeste, cafe (o `#hex`).
+## Elementos
+- Texto: `titulo` `subtitulo` `titulo3` `texto` `codigo` `salto` `linea`
+- Enlaces y media: `enlace "texto" "url"` (+ `nuevo` para otra pestaña) · `imagen "foto.png"` · `video "a.mp4"` · `audio "a.mp3"` · `incrustar "url"`
+- Estructura: `caja` `fila` `columna` `tarjeta` `seccion` `cabecera` `pie` `menu`
+- Listas y tablas: `lista` `numerada` `item` · `tabla` `renglon` `celda` `encabezado`
+- Formularios: `formulario "url"` · `entrada "pista"` · `areatexto "pista"` · `seleccion`+`opcion` · `casilla "texto"` · atributos `nombre` `tipo` `valor` `requerido`
+- `boton "texto"`
 
-**Lógica:** `hacer x = valor`, `si` / `sino`, `repetir N veces [como i]`, operadores `+ - * / == != < > <= >=`, `y`, `o`, `no`.
+## Estilos
+`fondo` `color` `tamano` `ancho` `ancho_max` `alto` `alto_min` `redondo` `espacio` `margen` `separacion` `borde` `fuente` `degradado c1 c2` `opacidad` `alinear izquierda|centro|derecha` `distribuir inicio|centro|fin|entre|alrededor` `fondo_imagen "url"`
+Marcas: `negrita` `cursiva` `subrayado` `centrar` `sombra` `margen_auto` `fijo_arriba` `redondo_total` `oculto`
+Colores: rojo azul verde amarillo naranja morado rosa negro blanco gris celeste cafe transparente, o `#hex`.
 
-**Eventos** (dentro de `al_tocar`): `mostrar "texto"`, `ir "url"`, `cambiar "id" "texto"` (el elemento usa `id "nombre"`).
+Estilos especiales dentro de cualquier elemento:
+```
+al_pasar          // cuando pasas el mouse/dedo
+  fondo rojo
+en_celular        // pantallas pequeñas
+  tamano 14
+```
+
+## Lógica
+`hacer x = valor` · `si cond` / `sino` · `repetir 3 veces [como i]` · `para cada x en lista`
+Listas: `["a", "b"]`. Operadores: `+ - * / == != < > <= >= y o no`.
+
+## Interactividad (dentro de `al_tocar`, `al_escribir`, `al_cambiar`)
+`avisar "texto"` · `ir "url"` · `cambiar "id" "texto"` · `ocultar "id"` · `aparecer "id"` · `alternar "id"` · `sumar "id" 1` · `fondo_de "id" color` · `color_de "id" color` · `copiar "id_origen" "id_destino"`
+El elemento se identifica con `id "nombre"`.
+
+## Publicar en GitHub Pages
+1. Sube `sitio.root` (tu sitio principal) y `publicar.yml` copiado a `.github/workflows/`.
+2. En el repo: Settings → Pages → Source: **GitHub Actions**.
+3. Cada vez que cambies un `.root`, el sitio se compila y se publica solo.
+
+Imágenes y archivos: ponlos en una carpeta `recursos/` y úsalos como `imagen "recursos/foto.png"`.
 
 ## Pruebas
-
 ```
 python -m unittest discover -s tests
 ```
 
 ## Nota
-
-Los navegadores solo entienden HTML/CSS/JS, así que Root *compila* a eso, igual que otros lenguajes compilan a código máquina. Tú nunca escribes JavaScript.
+Los navegadores solo entienden HTML/CSS/JS, así que Root *compila* a eso, como otros lenguajes compilan a código máquina. Tú nunca escribes JavaScript.

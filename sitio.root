@@ -1,0 +1,66 @@
+// Sitio Root de ejemplo. Edítalo y pruébalo con:  python root.py run NOMBRE.root
+
+estilo cuerpo
+  fondo #12101f
+  color blanco
+
+estilo boton
+  degradado morado rosa
+  al_pasar
+    opacidad 0.85
+
+componente barra
+  menu
+    enlace "Inicio" "index.html"
+    enlace "Contacto" "contacto.html"
+
+componente servicio emoji nombre descripcion
+  tarjeta
+    titulo3 emoji + " " + nombre
+    texto descripcion
+
+pagina "Mi sitio Root"
+  icono "🌱"
+  descripcion "Sitio hecho con Root"
+  barra
+  cabecera
+    centrar
+    espacio 40
+    degradado morado rosa
+    redondo 16
+    titulo "Hola, soy yo"
+    texto "Esta página está hecha solo con código Root"
+  seccion
+    espacio 16
+    subtitulo "Servicios"
+    fila
+      servicio "🎮" "Mods" "Mods para juegos"
+      servicio "🌐" "Webs" "Páginas con Root"
+  seccion
+    subtitulo "Contador"
+    texto "0"
+      id "cont"
+      tamano 40
+    boton "+1"
+      al_tocar
+        sumar "cont" 1
+  pie
+    centrar
+    texto "Hecho con Root 🌱"
+
+pagina "Contacto" en "contacto"
+  barra
+  seccion
+    espacio 16
+    subtitulo "Escríbeme"
+    formulario "https://formspree.io/f/TU_ID"
+      columna
+        ancho_max 400
+        entrada "Tu nombre"
+          nombre "nombre"
+        entrada "Tu correo"
+          tipo "email"
+          nombre "correo"
+        areatexto "Mensaje"
+          nombre "mensaje"
+        boton "Enviar"

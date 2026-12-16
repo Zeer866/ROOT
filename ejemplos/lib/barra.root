@@ -1,0 +1,11 @@
+// Biblioteca reutilizable: se importa con  usar "lib/barra.root"
+componente barra titulo_sitio
+  cabecera
+    fila
+      distribuir entre
+      espacio 12
+      negrita
+      texto titulo_sitio
+      menu
+        enlace "Inicio" "index.html"
+        enlace "Tienda" "tienda.html"
