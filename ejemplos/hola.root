@@ -1,0 +1,21 @@
+// Mi primera página en Root
+pagina "Hola Root"
+  fondo #1a1a2e
+  color blanco
+  centrar
+
+  hacer nombre = "mundo"
+  titulo "Hola " + nombre
+    color rosa
+  texto "Esta página está hecha con Root"
+
+  caja
+    fondo #2d2d44
+    redondo 12
+    espacio 16
+    texto "Una caja con texto"
+    boton "Tócame"
+      al_tocar
+        mostrar "¡Funciona!"
+
+  enlace "Visitar GitHub" "https://github.com"

@@ -1,0 +1,19 @@
+pagina "Variables y repeticiones"
+  hacer puntos = 7
+  titulo "Mis puntos: " + puntos
+
+  si puntos >= 5
+    texto "¡Muy bien!"
+      color verde
+  sino
+    texto "Sigue intentando"
+
+  subtitulo "Lista"
+  repetir 3 veces como i
+    texto "Elemento número " + i
+
+  texto "Resultado" 
+    id "res"
+  boton "Cambiar texto"
+    al_tocar
+      cambiar "res" "¡Cambiado!"
